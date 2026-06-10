@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Amigos de Quatro Patas</title>
+  <link rel="stylesheet" href="../Style/adocao.css">
+
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="../Assets/logo.jpeg" alt="Logo">
+
+
+    </div>
+
+    <nav>
+      <a href="Index_home.html">Inicio</a>
+      <a href="Index_Adocao.html">Adote um amigo</a>
+      <a href="Index_Suporte.html">Fale conosco</a>
+    </nav>
+  </header>
+
+  <main class="pets">
+
+    <div class="card">
+      <img src="../Assets/Bolinha.jpeg" alt="Bolinha">
+      <h3>Bolinha</h3>
+      <p>10 anos, Macho</p>
+      <p>Castrado</p>
+      <button onclick="abrirFormulario()">ADOTE JÁ</button>
+    </div>
+
+    <div class="card">
+      <img src="../Assets/Valentina.jpeg" alt="Valentina">
+      <h3>Valentina</h3>
+      <p>5 anos, Fêmea</p>
+      <p>Castrada</p>
+      <button onclick="abrirFormulario()">ADOTE JÁ</button>
+    </div>
+
+    <div class="card">
+      <img src="../Assets/Jorge.jpeg" alt="Jorge">
+      <h3>Jorge</h3>
+      <p>7 anos, Macho</p>
+      <p>Castrado</p>
+      <button onclick="abrirFormulario()">ADOTE JÁ</button>
+    </div>
+
+    <div class="card">
+      <img src="../Assets/perola.jpeg" alt="Pérola">
+      <h3>Pérola</h3>
+      <p>11 anos, Fêmea</p>
+      <p>Castrado</p>
+      <button onclick="abrirFormulario()">ADOTE JÁ</button>
+    </div>
+
+    <div class="card">
+      <img src="../Assets/Boris.jpeg" alt="Boris">
+      <h3>Boris</h3>
+      <p>3 anos, Macho</p>
+      <p>Castrado</p>
+      <button onclick="abrirFormulario()">ADOTE JÁ</button>
+    </div>
+
+    <div class="card">
+      <img src="../Assets/Creme.jpeg" alt="Creme">
+      <h3>Creme</h3>
+      <p>2 anos, Macho</p>
+      <p>Castrado</p>
+      <button onclick="abrirFormulario()">ADOTE JÁ</button>
+    </div>
+
+  </main>
+
+  <!-- Modal do Formulário -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="fechar" onclick="fecharModal()">&times;</span>
+      <h2>Formulário de Adoção</h2>
+      <form id="formularioAdocao">
+        <div class="form-group">
+          <label for="nome">Nome Completo:</label>
+          <input type="text" id="nome" name="nome" placeholder="Digite seu nome">
+          <span class="erro" id="erroNome"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="seu@email.com">
+          <span class="erro" id="erroEmail"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="telefone">Telefone:</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999">
+          <span class="erro" id="erroTelefone"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="idade">Idade:</label>
+          <input type="number" id="idade" name="idade" placeholder="Digite sua idade">
+          <span class="erro" id="erroIdade"></span>
+        </div>
+
+        <button type="button" onclick="validarFormulario()">Enviar Solicitação</button>
+      </form>
+      <span id="mensagem" class="mensagem-sucesso"></span>
+    </div>
+  </div>
+
+  <script>
+    //abrir o modal
+    function abrirFormulario() {
+      document.getElementById("modal").style.display = "block";
+    }
+
+    //  fechamento do modal
+    function fecharModal() {
+      document.getElementById("modal").style.display = "none";
+      limparFormulario();
+    }
+
+    function validarFormulario() {
+      
+      limparErros();
+      
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const telefone = document.getElementById("telefone").value.trim();
+      const idade = document.getElementById("idade").value.trim();
+      
+
+      let temErro = false;
+
+      if (nome === "") {
+        mostrarErro("erroNome", "Nome é obrigatório");
+        temErro = true;
+      } else if (nome.length < 3) {
+        mostrarErro("erroNome", "Nome deve ter pelo menos 3 caracteres");
+        temErro = true;
+      }
+
+      if (email === "") {
+        mostrarErro("erroEmail", "Email é obrigatório");
+        temErro = true;
+      } else if (!validarEmail(email)) {
+        mostrarErro("erroEmail", "Email inválido");
+        temErro = true;
+      }
+
+      if (telefone === "") {
+        mostrarErro("erroTelefone", "Telefone é obrigatório");
+        temErro = true;
+      } else if (!validarTelefone(telefone)) {
+        mostrarErro("erroTelefone", "Telefone deve ter pelo menos 10 dígitos");
+        temErro = true;
+      }
+      
+      if (idade === "") {
+        mostrarErro("erroIdade", "Idade é obrigatória");
+        temErro = true;
+      } else if (idade < 18) {
+        mostrarErro("erroIdade", "Você deve ter pelo menos 18 anos");
+        temErro = true;
+      }
+
+      
+      if (!temErro) {
+        document.getElementById("mensagem").innerText = "✓ Solicitação enviada com sucesso!";
+        document.getElementById("mensagem").style.color = "green";
+        setTimeout(() => {
+          fecharModal();
+        }, 2000);
+      }
+    }
+
+    // 9. Função auxiliar para validar email
+    function validarEmail(email) {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+
+    // 10. Função auxiliar para validar telefone
+    function validarTelefone(telefone) {
+      const apenasNumeros = telefone.replace(/\D/g, "");
+      return apenasNumeros.length >= 10;
+    }
+
+    // 11. Função para mostrar erro
+    function mostrarErro(idErro, mensagem) {
+      document.getElementById(idErro).innerText = mensagem;
+      document.getElementById(idErro).style.color = "red";
+    }
+
+    // 12. Função para limpar todos os erros
+    function limparErros() {
+      document.getElementById("erroNome").innerText = "";
+      document.getElementById("erroEmail").innerText = "";
+      document.getElementById("erroTelefone").innerText = "";
+      document.getElementById("erroIdade").innerText = "";
+      document.getElementById("mensagem").innerText = "";
+    }
+
+    // 13. Função para limpar o formulário
+    function limparFormulario() {
+      document.getElementById("formularioAdocao").reset();
+      limparErros();
+    }
+
+    // 14. Fecha o modal quando clicar fora dele
+    window.onclick = function(event) {
+      const modal = document.getElementById("modal");
+      if (event.target == modal) {
+        fecharModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
