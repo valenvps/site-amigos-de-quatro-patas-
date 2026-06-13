@@ -2,6 +2,7 @@ Sistema de Adoção Pet: Amigos de Quatro Patas
    
    Sistema desenvolvido em HTML, PHP , MySQL, PDO, CSS e JavaScript para gerenciar o processo de adoção de animais em uma ONG.  Foram utilizadas operações CRUD para Animais, Adotantes e Solicitações de Adoção. 
 	Possui funcionalidades como cadastro, edição, listagem e exclusão de animais e adotantes, gerenciamento de solicitações de adoção, aprovação, recusa e cancelamento de solicitações e visualização detalhada dos animais disponíveis.
+	
 	Estrutura do Projeto:
 	/animais → CRUD de animais.
 	/adotantes → CRUD de adotantes.
